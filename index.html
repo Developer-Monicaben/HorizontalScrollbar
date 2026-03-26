@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scrollbar</title>
+</head>
+<body>
+
+    <div class="wrapper">
+        <button class="btn" onclick="moveLeft()">&#60;</button>
+        <div class="container" id="slider">
+            <div class="item">Python</div>
+            <div class="item">Java</div>
+            <div class="item">Html</div>
+            <div class="item">Css</div>
+            <div class="item">JavaScript</div>
+            <div class="item">C</div>
+            <div class="item">C++</div>
+            <div class="item">Golang</div>
+            <div class="item">R</div>
+            <div class="item">GO</div>
+            <div class="item">PHP</div>
+            <div class="item">React</div>
+            <div class="item">Angular</div>
+            <div class="item">Vue</div>
+        </div>
+        <button class="btn" onclick="moveRight()">&#62;</button>
+    </div>
+
+    <style>
+    .wrapper{
+        display:flex;
+        justify-content:space-between;
+        gap:10px;
+        align-items:center;
+    }
+    .container{
+        display:flex;
+        justify-content:flex-start;
+        align-items: center;
+        gap:30px;
+        width:900px;
+        overflow-x:scroll;
+        scroll-behavior:smooth;
+    }
+
+    .container::-webkit-scrollbar{
+        display:none;
+    }
+
+    .item{
+        padding:12px;
+        margin:20px 10px;
+        background-color:lightgray;
+        font-size:15px;
+        width:200px;
+        text-align: center;
+    }
+    
+    .btn{
+        padding:10px;
+        font-size:20px;
+        cursor:pointer;
+    }
+
+    </style>
+
+    <script>
+        
+        function moveLeft(){
+            document.getElementById("slider").scrollBy({
+                left:-200,
+                behavior:"smooth"
+            })
+        }
+
+        function moveRight(){
+            document.getElementById("slider").scrollBy({
+                left:200,
+                behavior:"smooth"
+            })
+        }
+
+    </script>
+</body>
+</html>
